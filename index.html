@@ -1,22 +1,187 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <title>Document</title>
+    <title>Aparecida do Norte</title>
+    <link href="css/style.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
 <body>
-    <h1>Olá, Canadá</h1>
-    <img src="images/toronto.webp" alt="" width="450">
-    <div class="card">
-        <h1>Título</h1>
-        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ipsa blanditiis reprehenderit est error labore
-            asperiores at obcaecati, consectetur iste iusto fugit. Modi non ullam recusandae facilis ab voluptatum 
-            rem placeat.</p>
-    </div>
-</body>
 
+    <!-- Menu de Navegação -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Aparecida do Norte</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegação">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="lugares.html">Lugares</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#informacoes">Informações</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#galeria">Galeria</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#mapa">Mídia</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Seção Home -->
+    <section id="home" class="container mt-4">
+        <h2>Aparecida do Norte</h2>
+        <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                
+                <div class="carousel-item active">
+                    <img src="images/A1.jpg" class="d-block w-100" alt="Banner 1">
+                </div>
+                <div class="carousel-item">
+                    <img src="images/A5.jpg" class="d-block w-100" alt="Banner 2">
+                </div>
+                <div class="carousel-item">
+                    <img src="images/A7.jpg" class="d-block w-100" alt="Banner 3">
+                </div>
+                
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Próximo</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Seção Informações -->
+    <section id="informacoes" class="container mt-5">
+        <h3 class="mb-4">Informações Sobre o Tema</h3>
+        <div class="row g-3">
+
+            <!-- Card 1 -->
+            <div class="col-md-4">
+                <div class="card d-flex flex-row align-items-center p-3">
+                    <img src="images/A6.jpg" alt="Imagem 1" class="img-fluid rounded"
+                        style="width: 100px; height: 100px; margin-right: 15px;">
+                    <div class="card-body">
+                        <h5 class="card-title">Sobre</h5>
+                        <p class="card-text">O Santuário de Aparecida do Norte é um centro de evangelização e
+                            acolhimento.Durante o mês de outubro, especialmente no dia 12, que é o dia de Nossa Senhora
+                            Aparecida,
+                            o santuário recebe um grande número de romeiros.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-4">
+                <div class="card d-flex flex-row align-items-center p-3">
+                    <img src="images/A7.jpg" alt="Imagem 2" class="img-fluid rounded"
+                        style="width: 100px; height: 100px; margin-right: 15px;">
+                    <div class="card-body">
+                        <h5 class="card-title">História</h5>
+                        <p class="card-text">Nossa Senhora Aparecida foi encontrada em 1717 no rio Paraíba do Sul e se
+                            tornou padroeira do Brasil, recebendo milhões de fiéis todos os anos em seu santuário.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-4">
+                <div class="card d-flex flex-row align-items-center p-3">
+                    <img src="images/A2.jpg" alt="Imagem 3" class="img-fluid rounded"
+                        style="width: 100px; height: 100px; margin-right: 15px;">
+                    <div class="card-body">
+                        <h5 class="card-title">Curiosidades</h5>
+                        <p class="card-text">O Santuário Nacional é considerado o segundo maior templo católico do
+                            mundo, atrás apenas da Basílica de São Pedro, no Vaticano.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Galeria -->
+    <section id="galeria" class="container mt-5">
+        <h3>Galeria de Imagens</h3>
+        <div class="row">
+            <div class="col-md-3">
+                <img src="images/A3.webp" class="img-fluid" alt="Galeria 1">
+            </div>
+            <div class="col-md-3">
+                <img src="images/A4.jpg" class="img-fluid" alt="Galeria 2">
+            </div>
+            <div class="col-md-3">
+                <img src="images/A5.jpg" class="img-fluid" alt="Galeria 3">
+            </div>
+            <div class="col-md-3">
+                <img src="images/A7.jpg" class="img-fluid" alt="Galeria 4">
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Mídia  -->
+ <section id="mapa" class="container mt-5 py-5">
+    <h3 class="mb-4">Mídia e Localização</h3>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+          
+            <div class="ratio ratio-16x9">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/ktMJaNY98NI?si=3jii7xKb90mpxwJ6"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <h4>Localização (Santuário Nacional)</h4>
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117654.44561775835!2d-45.38616110273437!3d-22.85053339999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ccc3687b4e0e9f%3A0x3997737338b35de0!2sSantu%C3%A1rio%20Nacional%20de%20Nossa%20Senhora%20da%20Concei%C3%A7%C3%A3o%20Aparecida!5e0!3m2!1spt-BR!2sbr!4v1761766037988!5m2!1spt-BR!2sbr"
+                width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+</section>
+
+    <!-- Rodapé -->
+    <footer class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <p class="mb-1">
+                <a href="index.html" class="text-white me-3">Home</a> |
+                <a href="lugares.html" class="text-white me-3 ms-3">Lugares</a> |
+                <a href="index.html#informacoes" class="text-white me-3 ms-3">Informações</a> |
+                <a href="index.html#galeria" class="text-white ms-3">Galeria</a>
+            </p>
+           
+            <p class="mb-0 fw-bold">
+                Site desenvolvido em 2025 para Atividade Final de DSA1
+            </p>
+            <p class="small mt-1 mb-0">
+                Turma: INF1ET | Integrante: Maria Fernanda
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
 </html>

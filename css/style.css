@@ -1,11 +1,263 @@
-body{
-    background-color: rgb(102, 6, 6);
-    text-align: center; 
+/* =================================
+   VARIÁVEIS DE COR
+   ================================= */
+:root {
+    --primary-color: #004d99; /* Azul Profundo (para links e títulos) */
+    --secondary-color: #ffc107; /* Amarelo/Dourado (para destaque) */
+    --background-color: #ffffff; /* Fundo levemente acinzentado */
+    --text-color: #333; /* Texto escuro */
+    --light-bg: #ffffff; /* Fundo de componentes claros */
 }
 
-.card{
-    width: 400px;
-    padding: 10px;
-    box-shadow: 5px 5px 10px black;
+/* =================================
+   ESTILOS GERAIS
+   ================================= */
+body {
+    font-family: 'Georgia', serif; /* Fonte mais clássica */
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
 
+/* Garante que os links de âncora pulem corretamente abaixo do menu fixo */
+section {
+    padding-top: 5rem;
+    margin-top: -5rem;
+}
+
+h2, h3, h4 {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* =================================
+   ESTILOS DO MENU DE NAVEGAÇÃO
+   ================================= */
+.navbar-light.bg-light {
+    background-color: var(--light-bg) !important;
+    border-bottom: 3px solid var(--secondary-color);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--primary-color) !important;
+    letter-spacing: 1px;
+}
+
+/* Estilo para o link ativo e hover */
+.navbar-light .navbar-nav .nav-link {
+    color: var(--text-color);
+    transition: color 0.3s, border-bottom 0.3s;
+}
+
+.navbar-light .navbar-nav .nav-link:hover {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--secondary-color);
+}
+
+.navbar-light .navbar-nav .nav-link.active {
+    color: var(--primary-color);
+    font-weight: 600;
+    border-bottom: 3px solid var(--primary-color);
+}
+
+/* =================================
+   CAROUSEL (AJUSTADO PARA PROPORÇÃO 16:9)
+   ================================= */
+#carouselExampleAutoplaying {
+    border: 5px solid var(--light-bg);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    /* Configurações removidas: max-height: 450px; */
+}
+
+/* Garante que o carrossel use a largura e altura do contêiner .ratio (16:9) */
+.ratio #carouselExampleAutoplaying {
+    height: 100%;
+    width: 100%;
+}
+
+/* Garante que o item do carrossel e a imagem preencham o contêiner proporcional */
+#carouselExampleAutoplaying .carousel-inner,
+#carouselExampleAutoplaying .carousel-item,
+#carouselExampleAutoplaying .carousel-item img {
+    height: 100%; /* FUNDAMENTAL para que a imagem preencha a altura 16:9 */
+    width: 100%;
+    object-fit: cover; /* Garante que a imagem preencha sem distorcer */
+}
+
+
+/* =================================
+   SEÇÃO INFORMAÇÕES (Cards Laterais)
+   ================================= */
+
+/* Estilo para o contêiner do Card */
+.col-md-4 .card {
+    background-color: var(--light-bg);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-left: 5px solid var(--secondary-color); /* Linha lateral dourada */
+    min-height: 180px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.col-md-4 .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Estilo para os títulos dentro do card de informações */
+.card-title {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+
+/* =================================
+   SEÇÃO GALERIA (Imagens)
+   ================================= */
+
+/* Uniformiza o tamanho das imagens na galeria */
+#galeria img.img-fluid {
+    height: 180px;
+    width: 100%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border: 3px solid var(--light-bg);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+#galeria img.img-fluid:hover {
+    transform: scale(1.02);
+    opacity: 0.9;
+}
+
+
+/* =================================
+   SEÇÃO MÍDIA / MAPA (Ajustado para o novo HTML e altura reduzida)
+   ================================= */
+#mapa iframe {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Aplicando a altura reduzida apenas para o iframe do mapa (se o atributo height no HTML for removido) */
+/* Como o atributo height="300" está no HTML, esta regra não é estritamente necessária, mas é uma boa prática. */
+#mapa .col-md-6 iframe[src*="maps.google"] {
+    height: 300px;
+}
+
+
+/* =================================
+   RODAPÉ
+   ================================= */
+footer {
+    background-color: var(--primary-color) !important;
+    color: var(--light-bg) !important;
+    padding: 1.5rem 0;
+    font-size: 0.9rem;
+    border-top: 5px solid var(--secondary-color);
+}
+
+footer p {
+    margin-bottom: 0;
+}
+
+
+
+/* =================================
+   SEÇÃO LUGARES (Cards de Conteúdo)
+   ================================= */
+#lugares {
+    /* Define o fundo da seção para dar contraste com o body */
+    background-color: var(--light-bg); 
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Título principal da seção */
+#lugares h2 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    /* Adiciona uma borda inferior dourada para destaque */
+    border-bottom: 4px solid var(--secondary-color);
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 3rem !important;
+}
+
+/* Estilo para os cards de lugar */
+#lugares .card {
+    background-color: var(--light-bg);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 0.75rem; /* Cantos arredondados suaves */
+    overflow: hidden; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra mais destacada */
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Efeito de hover nos cards */
+#lugares .card:hover {
+    transform: translateY(-5px) scale(1.02); /* Eleva e aumenta ligeiramente */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25); /* Sombra mais intensa no hover */
+}
+
+/* Título do Card de Lugar */
+#lugares .card-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--primary-color) !important;
+    border-bottom: 2px solid var(--secondary-color); /* Pequeno sublinhado dourado */
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+
+/* Texto do Card */
+#lugares .card-text {
+    font-size: 0.95rem;
+    color: var(--text-color);
+}
+
+/* Rodapé do Card (para a descrição pequena) */
+#lugares .card-footer {
+    background-color: rgba(0, 0, 0, 0.03); /* Fundo sutilmente cinza no rodapé do card */
+    border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Texto de destaque no rodapé do card */
+#lugares .card-footer small {
+    color: var(--text-color);
+    font-style: italic;
+    font-weight: 500;
+}
+
+/*
+ * Estilos para Imagens dos Cards de Lugares
+ * (Reutilizando a classe customizada do HTML)
+ */
+.card-img-custom {
+    height: 220px; /* Altura um pouco maior para fotos de paisagem/arquitetura */
+    object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer */
+    width: 100%;
+    /* Pequeno efeito ao carregar */
+    opacity: 0.95; 
+    transition: opacity 0.4s;
+}
+
+#lugares .card:hover .card-img-custom {
+    opacity: 1; /* Imagem fica totalmente opaca no hover */
+}
+
+/* Responsividade para layout de coluna única em telas pequenas (ajuste para a última linha) */
+@media (max-width: 767.98px) {
+    .col-md-4.mx-auto {
+        margin-right: auto !important;
+        margin-left: auto !important;
+        /* Garante que o item extra ocupe a largura total no mobile */
+        width: 100%; 
+    }
 }
